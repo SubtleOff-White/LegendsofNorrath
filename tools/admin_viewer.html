@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoN Admin Viewer</title>
+<style>
+:root {
+  --bg: #f6f5f2; --panel: #ffffff; --ink: #1d1c1a; --muted: #6b6862; --line: #e2dfd8;
+  --accent: #8a5a12; --accent-soft: #f3e7d1; --chip: #efece6; --link: #7a4c0c;
+  --shadow: 0 1px 2px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.06);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161514; --panel: #201f1d; --ink: #ece9e3; --muted: #a29e96; --line: #34322e;
+    --accent: #e0aa52; --accent-soft: #3a2f1c; --chip: #2c2a27; --link: #e9b764;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.3);
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--link); text-decoration: none; cursor: pointer; }
+a:hover { text-decoration: underline; }
+header { position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 24px; padding: 0 20px; height: 52px; }
+header h1 { font-size: 15px; margin: 0; letter-spacing: .02em; white-space: nowrap; }
+header h1 span { color: var(--muted); font-weight: 400; }
+nav { display: flex; gap: 4px; overflow-x: auto; }
+nav a { padding: 6px 12px; border-radius: 6px; color: var(--muted); white-space: nowrap; }
+.foilpref { margin-left: auto; display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; white-space: nowrap; }
+nav a.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+nav a:hover { text-decoration: none; color: var(--ink); }
+main { padding: 20px; max-width: 1500px; margin: 0 auto; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+.bar input[type=search] { flex: 1 1 260px; min-width: 0; }
+input, select { font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 6px; padding: 6px 8px; }
+label.chk { display: inline-flex; gap: 6px; align-items: center; color: var(--muted); }
+.count { color: var(--muted); margin-left: auto; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
+  cursor: pointer; transition: transform .08s, box-shadow .08s; }
+.grid.faces { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); justify-items: center; }
+.ftile { cursor: pointer; transition: transform .12s; }
+.ftile:hover { transform: translateY(-3px); }
+.ftile .lc { box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+.fgrid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.fgrid .ftile { position: relative; }
+.badge { position: absolute; right: -6px; top: -6px; z-index: 2; background: var(--accent, #8a5a14); color: #fff; font: bold 12px/1 sans-serif; padding: 4px 6px; border-radius: 10px; box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+.badge.new { background: #2e7d32; }
+.msgtext { white-space: pre-wrap; }
+.tile:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.tile .img { aspect-ratio: 1; background: var(--chip); display: grid; place-items: center; color: var(--muted); font-size: 12px; }
+.tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tile .t { padding: 6px 8px 8px; }
+.tile .n { font-weight: 600; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile .s { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.more { display: block; margin: 16px auto; }
+button { font: inherit; background: var(--panel); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 6px; padding: 6px 14px; cursor: pointer; }
+button:hover { border-color: var(--accent); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; }
+.panel h2 { font-size: 15px; margin: 0 0 10px; }
+.panel h3 { font-size: 13px; margin: 14px 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; font-size: 12px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.mono { font-family: var(--mono); font-size: 12px; }
+.muted { color: var(--muted); }
+.chip { display: inline-block; background: var(--chip); border-radius: 999px; padding: 1px 9px; margin: 2px 4px 2px 0; font-size: 12px; }
+.chip.acc { background: var(--accent-soft); color: var(--accent); }
+/* card drawer */
+#drawer { position: fixed; inset: 0; z-index: 10; display: none; }
+#drawer.open { display: block; }
+#drawer .scrim { position: absolute; inset: 0; background: rgba(0,0,0,.35); }
+#drawer .sheet { position: absolute; top: 0; right: 0; bottom: 0; width: min(760px, 100%); background: var(--bg);
+  overflow-y: auto; box-shadow: var(--shadow); padding: 18px 20px 40px; }
+.close { position: sticky; top: 0; float: right; z-index: 2; }
+.head { display: grid; grid-template-columns: 350px 1fr; gap: 18px; margin-bottom: 16px; }
+.head > img, .head > .noart { width: 100%; aspect-ratio: 1; border-radius: 8px; object-fit: cover; background: var(--chip); }
+.head .noart { display: grid; place-items: center; color: var(--muted); }
+.head h2 { margin: 0; font-size: 20px; }
+.head .sub { color: var(--muted); margin-bottom: 8px; }
+.stats { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; text-align: center; min-width: 58px; }
+.stat b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.rules { white-space: pre-wrap; }
+.rules .tag { font-weight: 700; color: var(--accent); }
+.flavor { font-style: italic; color: var(--muted); margin-top: 8px; }
+details summary { cursor: pointer; }
+pre { white-space: pre-wrap; word-break: break-word; background: var(--chip); padding: 8px; border-radius: 6px; font-size: 12px; margin: 6px 0; }
+.rules pre { white-space: pre; overflow-x: auto; }
+.say { margin: 6px 0 2px; font-size: 13px; line-height: 1.45; }
+.say-label { margin-top: 4px; }
+.say-label:first-child { margin-top: 0; }
+.say-line { position: relative; }
+.say-line::before { content: "•"; position: absolute; margin-left: -12px; color: var(--muted); }
+.say .raw { font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted); }
+.cols { display: grid; grid-template-columns: 220px 1fr; gap: 16px; align-items: start; }
+.list a { display: block; padding: 6px 10px; border-radius: 6px; color: var(--ink); }
+.list a.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.empty { color: var(--muted); padding: 30px; text-align: center; }
+@media (max-width: 640px) {
+  header { gap: 12px; padding: 0 16px; }
+  header h1 span { display: none; }
+  main { padding: 16px; }
+  .head, .cols { grid-template-columns: 1fr; }
+  .head > img, .head > .noart { max-width: 260px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+}
+
+@font-face { font-family: "LoN Vera"; src: url(/font/vera.ttf); }
+@font-face { font-family: "LoN Vera"; src: url(/font/verabd.ttf); font-weight: bold; }
+@font-face { font-family: "LoN Vera"; src: url(/font/verait.ttf); font-style: italic; }
+@font-face { font-family: "LoN Vera"; src: url(/font/verabi.ttf); font-weight: bold; font-style: italic; }
+/* ---- in-game card faces: layers in a 350x489 box (the frame templates' size), scaled ---- */
+.lcw { position: relative; flex: none; contain: strict; }   /* each face lays out on its own: fitFaces measures face after face */
+.lcw.plain { display: grid; place-items: center; }
+.lcw.plain img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.lcw.plain span { color: var(--muted); text-align: center; padding: 8px; }
+.lc { position: absolute; left: 0; top: 0; width: 350px; height: 489px; transform-origin: 0 0; font-family: "DejaVu Sans", Verdana, sans-serif; color: #111; overflow: hidden; border-radius: 14px; }
+.lc > * { position: absolute; }
+.lc .art { left: 16px; top: 51px; width: 325px; height: 325px; object-fit: cover; }   /* eqcardsprite: QPoint(16,51), QSize(325,325) */
+.lc .art.loot { height: 428px; }
+/* foil: the client's shimmer frame (still here, animated in the client) through the card's foil mask */
+.lc .foilfx { left: 0; top: 0; width: 350px; height: 489px; z-index: 2; mix-blend-mode: screen; pointer-events: none;
+  mask-size: 350px 489px; -webkit-mask-size: 350px 489px; }
+.lc .lore { left: -2px; top: 420px; }      /* the client's lore button (flavor toggle), on cards with rules text */
+.lc .noart { left: 16px; top: 51px; width: 325px; height: 290px; background: #2c2c2c; }
+.lc .frame { left: 0; top: 0; width: 350px; height: 489px; }
+.lc .orb { left: 0; top: 0; width: 70px; height: 70px; }
+.lc .ricon { left: 276px; top: 5px; width: 74px; height: 74px; }
+.lc .cost { left: 0; top: 1.5px; width: 55px; height: 54px; text-align: center; font: bold 26px/54px "LoN Vera", "DejaVu Sans", sans-serif; color: #000; }
+.lc.dark .cost { color: #fff; }
+.lc .name { left: 62px; top: 7px; width: 232px; font: bold 14px/19px "LoN Vera", "DejaVu Sans", sans-serif; text-transform: uppercase; white-space: nowrap; overflow: hidden; }
+.lc .line { left: 66px; top: 28px; width: 220px; font: bold 12px/15px "LoN Vera", "DejaVu Sans", sans-serif; white-space: nowrap; overflow: hidden; }
+.lc .line .slot { float: right; }
+.lc.dark .name, .lc.dark .line, .lc.dark .text { color: rgb(200, 194, 120); }
+/* stat icons at their native size and the client's spots (measured on client zooms, session 41);
+   the number is centred on its own point, cream with a black outline */
+.lc .lstats { left: 0; top: 0; width: 80px; height: 489px; z-index: 1; }
+.lc .lstats > * { position: absolute; }
+.lc .lstats .sn { width: 80px; height: 50px; margin: -23.5px 0 0 -39px; text-align: center; white-space: nowrap;
+  letter-spacing: 5.5px; padding-left: 5.5px; box-sizing: border-box;   /* the client spaces the characters out: "1 1", "+ 2" */
+  font: bold 26px/50px "LoN Vera", "DejaVu Sans", sans-serif; color: #fff9ba;
+  -webkit-text-stroke: 5px #000; paint-order: stroke fill; }
+/* text box: 122 px high like the client's; lines 16 px apart, flavor (italic) 18 px.  The client indents
+   lines lower down (the scroll in the bottom-left corner) up to ~17 px: the float's shape does that; a rules
+   paragraph's first line still starts at the left edge (fitFaces pulls it back with a negative text-indent). */
+.lc .text { left: 26px; top: 337.5px; width: 290px; height: 122px; font: 12.8px/16px "LoN Vera", "DejaVu Sans", sans-serif; overflow: hidden; }
+.lc .text .wrap { float: left; width: 50px; height: 122px; shape-outside: polygon(0 0, 0.01px 0, 0.01px 37.5px, 17px 65.8px, 17px 122px, 0 122px); }
+.lc .text .p + .p, .lc .text .rt + .flv { margin-top: 2px; }
+.lc .text .flv { font-style: italic; line-height: 18px; padding-left: 2px; }
+.lc .text img { height: 1em; vertical-align: -2px; }
+.lc .text u { color: #00f; text-decoration: underline; }
+.lc .artist { left: 61px; top: 457.5px; width: 260px; text-align: center; white-space: nowrap; font: bold 12px/12px "LoN Vera", "DejaVu Sans", sans-serif; color: #000; }
+.lc .code { left: 8px; top: 469px; width: 50px; white-space: nowrap; font: bold 10px/10px "LoN Vera", "DejaVu Sans", sans-serif; color: #000; }
+.lc.dark .code { color: rgb(200, 194, 120); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Legends of Norrath <span>· admin viewer</span></h1>
+  <nav id="nav">
+    <a href="#cards" data-v="cards">Cards</a>
+    <a href="#sets" data-v="sets">Sets</a>
+    <a href="#campaigns" data-v="campaigns">Campaigns</a>
+    <a href="#products" data-v="products">Products</a>
+    <a href="#decks" data-v="decks">Decks</a>
+    <a href="#rules" data-v="rules">Rules search</a>
+    <a href="#messages" data-v="messages">Messages</a>
+    <a href="#accounts" data-v="accounts">Accounts</a>
+  </nav>
+  <label class="foilpref" title="Like the client's Foil Preference: On = plain frame + shimmer, Off = the static _foil frame">Foil animation
+    <select id="foilanim"><option value="on">On</option><option value="off">Off</option></select></label>
+</header>
+<main id="main"><div class="empty">Loading…</div></main>
+<div id="drawer"><div class="scrim"></div><div class="sheet" id="sheet"></div></div>
+
+<script>
+"use strict";
+// Image URLs carry ?v=ASSET_V (the server fills it in from its code files' mtimes),
+// so a change to how images are picked (e.g. rcc language variants) beats the
+// day-long browser cache.
+const AV = "__ASSET_V__";
+window.addEventListener("error", e => {
+  document.getElementById("main").insertAdjacentHTML("afterbegin", `<div class="panel" style="color:#b00">Script error: ${e.message} (line ${e.lineno})</div>`);
+});
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const api = p => fetch(p).then(async r => {
+  if (r.ok) return r.json();
+  let why = "";
+  try { why = (await r.json()).error || ""; } catch (e) {}
+  throw new Error(`${p}: ${r.status}${why ? " (" + why + ")" : ""}`);
+});
+const state = { cards: null, meta: null, filters: { q: "", type: "", cls: "", set: "", rarity: "", trait: "", noReprints: true, artOnly: false, faces: true }, shown: 240 };
+const STATS = ["cost", "attack", "defense", "health", "damage", "level"];
+/* Foil animation, like the client's Foil Preference (prefs/ui/foils): On = plain frame +
+   shimmer (default), Off = the static template_*_foil frame.  Remembered per browser;
+   ?foils=off|on in the URL wins (headless screenshots). */
+let FOIL_ANIM = true;
+try { FOIL_ANIM = localStorage.getItem("lonFoilAnim") !== "off"; } catch (e) {}
+{ const q = new URLSearchParams(location.search).get("foils"); if (q) FOIL_ANIM = q !== "off"; }
+
+function cardLink(id, name) { return `<a href="#card/${id}">${esc(name || id)}</a>`; }
+function rulesHtml(t) { return esc(t).replace(/\[([A-Za-z ]+)\]/g, '<span class="tag">[$1]</span>'); }
+function setName(n) { return n == null ? "" : `${n} ${state.meta.sets[n] ?? ""}`; }
+
+async function boot() {
+  [state.cards, state.meta] = await Promise.all([api("/api/cards"), api("/api/meta")]);
+  window.addEventListener("hashchange", route);
+  $("#drawer .scrim").onclick = closeCard;
+  const fa = $("#foilanim");
+  fa.value = FOIL_ANIM ? "on" : "off";
+  fa.onchange = () => {
+    FOIL_ANIM = fa.value === "on";
+    try { localStorage.setItem("lonFoilAnim", fa.value); } catch (e) {}
+    const [view, arg] = (decodeURIComponent(location.hash.slice(1)) || "cards").split("/");
+    if (view === "card") { render(lastView || "cards"); openCard(arg); } else route();
+  };
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeCard(); });
+  route();
+}
+
+let lastView = "";
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1)) || "cards";
+  const [view, arg] = h.split("/");
+  if (view === "card") { if (!lastView) render("cards"); return openCard(arg); }
+  if (view === "face") {        /* bare face at 350 px, top left: for comparing with client zoom crops */
+    document.body.style.cssText = "margin:0;background:#000";
+    const show = c => { document.body.innerHTML = c ? cardFace(c.base_id || c.id, c.face, 350, c.art) : "no card"; fitFaces(document.body); };
+    return byId()[arg] ? show(byId()[arg]) : api("/api/card/" + arg).then(show, () => show(null));   /* foils: not in the card list */
+  }
+  $("#drawer").classList.remove("open");
+  render(view, arg);
+}
+function render(view, arg) {
+  lastView = view;
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.v === view));
+  ({ cards: viewCards, sets: viewSets, campaigns: viewCampaigns, accounts: viewAccounts, products: viewProducts,
+     decks: viewDecks, rules: viewRules, messages: viewMessages }[view] || viewCards)(arg);
+}
+
+/* ---------------- cards ---------------- */
+function options(vals, label, cur) {
+  return `<option value="">${label}</option>` + vals.map(v => `<option value="${esc(v[0])}"${String(v[0]) === String(cur) ? " selected" : ""}>${esc(v[1])}</option>`).join("");
+}
+function viewCards(arg) {
+  const f = state.filters;
+  if (arg !== undefined && arg !== "") { const [k, v] = arg.split("="); if (k in f) f[k] = v; }
+  const uniq = key => [...new Set(state.cards.map(c => c[key]).filter(Boolean))].sort();
+  const traits = [...new Set(state.cards.flatMap(c => c.traits))].sort();
+  const sets = Object.keys(state.meta.sets).map(Number).sort((a, b) => a - b);
+  $("#main").innerHTML = `
+    <div class="bar">
+      <input type="search" id="q" placeholder="Search name, subtitle or rules text" value="${esc(f.q)}">
+      <select id="type">${options(uniq("type").map(v => [v, v]), "Any type", f.type)}</select>
+      <select id="cls">${options(uniq("class").map(v => [v, v]), "Any class", f.cls)}</select>
+      <select id="set">${options(sets.map(n => [n, setName(n)]), "Any set", f.set)}</select>
+      <select id="rarity">${options(uniq("rarity").map(v => [v, v]), "Any rarity", f.rarity)}</select>
+      <select id="trait">${options(traits.map(v => [v, v]), "Any trait", f.trait)}</select>
+      <label class="chk"><input type="checkbox" id="noReprints"${f.noReprints ? " checked" : ""}> hide reprints</label>
+      <label class="chk"><input type="checkbox" id="artOnly"${f.artOnly ? " checked" : ""}> with art</label>
+      <label class="chk"><input type="checkbox" id="faces"${f.faces ? " checked" : ""}> card faces</label>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <button class="more" id="more" hidden>Show more</button>`;
+  for (const k of ["q", "type", "cls", "set", "rarity", "trait", "noReprints", "artOnly", "faces"]) {
+    const el = $("#" + k);
+    el.addEventListener(k === "q" ? "input" : "change", () => {
+      f[k] = el.type === "checkbox" ? el.checked : el.value; state.shown = 240; drawGrid();
+    });
+  }
+  $("#more").onclick = () => { state.shown += 480; drawGrid(); };
+  drawGrid();
+}
+function filtered() {
+  const f = state.filters, q = f.q.trim().toLowerCase();
+  return state.cards.filter(c =>
+    (!q || (c.name + " " + c.subtitle + " " + c.text).toLowerCase().includes(q) || String(c.id) === q) &&
+    (!f.type || c.type === f.type) && (!f.cls || c.class === f.cls) &&
+    (f.set === "" || String(c.set) === String(f.set)) && (!f.rarity || c.rarity === f.rarity) &&
+    (!f.trait || c.traits.includes(f.trait)) && (!f.noReprints || !c.reprint) && (!f.artOnly || c.art));
+}
+function drawGrid() {
+  const list = filtered();
+  $("#count").textContent = `${list.length} card${list.length === 1 ? "" : "s"}`;
+  $("#grid").classList.toggle("faces", state.filters.faces);
+  $("#grid").innerHTML = list.slice(0, state.shown).map(c => {
+    if (state.filters.faces)
+      return `<div class="ftile" data-id="${c.id}" title="${esc(c.name)}">${cardFace(c.id, c.face, 180, c.art)}</div>`;
+    const line = [c.type, c.cost != null ? `cost ${c.cost}` : "", c.class].filter(Boolean).join(" · ");
+    return `<div class="tile" data-id="${c.id}">
+      <div class="img">${c.art ? `<img loading="lazy" src="/art/${c.id}?v=${AV}" alt="">` : "no art"}</div>
+      <div class="t"><div class="n" title="${esc(c.name)}">${esc(c.name || "(no name) " + c.id)}</div><div class="s">${esc(line)}</div></div></div>`;
+  }).join("") || `<div class="empty">No cards match.</div>`;
+  $("#grid").onclick = e => { const t = e.target.closest(".tile, .ftile"); if (t) location.hash = "card/" + t.dataset.id; };
+  fitFaces($("#grid"));
+  $("#more").hidden = list.length <= state.shown;
+}
+
+
+/* ---------------- in-game card face ----------------
+   Same pieces the client uses (cards.rcc /images/card/, served at /cardimg/): art,
+   frame template, type orb with the cost, stat icons with numbers, rules text with the
+   inline [MAIN] / >> / [ATT] / [DEF] / [Good] / [Evil] icons, flavor text, artist, set code.
+   Flavor shows only when rules + flavor fit (the client lays the text out with the flavor and
+   again without it when the result is too tall: 122 px / 6 lines in the DLL, about 4 lines here;
+   fitFaces drops it). */
+function faceText(f) {
+  const col = f.dark ? "white" : "black";
+  const ic = n => `<img src="/cardimg/text_icon_${n}.png?v=${AV}" alt="">`;
+  let t = esc(f.text)
+    .replace(/&lt;link target=&quot;[^&]*&quot;&gt;(.*?)&lt;\/link&gt;/g, "<u>$1</u>")
+    .replace(/&lt;(\/?)b&gt;/g, "<$1b>").replace(/&lt;br\s*\/?&gt;|\n/g, "<br>")
+    .replace(/&lt;[^&]*?&gt;/g, "")
+    .replace(/\[MAIN\]/gi, ic("main_" + col)).replace(/&gt;&gt;/g, ic("arrow_" + col))
+    .replace(/\[ATT\]/g, ic("attack")).replace(/\[DEF\]/g, ic("defense"))
+    .replace(/\[Good\]/g, ic("light")).replace(/\[Evil\]/g, ic("dark"));
+  if (f.legend) t = `<u>Legend</u>: ${esc(f.legend)}` + (t ? "<br>" + t : "");
+  if (f.keywords && f.keywords.length) t = `<b><u>${f.keywords.map(esc).join("</u>, <u>")}</u></b>` + (t ? "<br>" + t : "");
+  t = t.replace(/(<img [^>]*>)\s+/g, "$1")                         /* the client sets text right after an icon */
+       .split("<br>").map(x => `<div class="p">${x || "&nbsp;"}</div>`).join("");
+  return `<i class="wrap"></i><div class="rt">${t}</div>${f.flavor ? `<div class="flv">${esc(f.flavor)}</div>` : ""}`;
+}
+/* [stat, icon left, icon top, number centre x, number centre y]; level and health share a spot
+   (an avatar shows health), damage 0 is left off like the client does */
+const FACE_STATS = [["attack", 0, 64, 34.5, 100], ["defense", 0, 147, 33.5, 174.5], ["damage", 0, 210, 33.5, 236.5],
+                    ["health", 0, 273, 33.5, 295], ["level", -2, 273, 33.5, 299]];
+function cardFace(id, f, width = 350, art = true) {
+  const s = width / 350, st = f.stats || {};
+  if (f.plain)          /* products and other non-cards: just their own image, no card frame */
+    return `<div class="lcw plain" style="width:${width}px;height:${Math.round(489 * s)}px">${art
+      ? `<img src="/art/${id}?v=${AV}" alt="${esc(f.name)}" loading="lazy">` : `<span>${esc(f.name)}</span>`}</div>`;
+  const stat = ([k, ix, iy, cx, cy]) => st[k] == null || (k === "damage" && !st[k]) || (k === "level" && st.health != null) ? "" :
+    `<img src="/cardimg/icon_${k}.png?v=${AV}" alt="" style="left:${ix}px;top:${iy}px"><div class="sn" style="left:${cx}px;top:${cy}px">${k === "damage" ? "+" : ""}${esc(st[k])}</div>`;
+  return `<div class="lcw" style="width:${width}px;height:${Math.round(489 * s)}px">
+    <div class="lc${f.dark ? " dark" : ""}" style="transform:scale(${s})" data-fit="1">
+      ${art ? `<img class="art${f.loot ? " loot" : ""}" src="/art/${id}?v=${AV}" alt="" loading="lazy" onerror="this.outerHTML='<div class=noart></div>'">` : `<div class="noart"></div>`}
+      <img class="frame" src="/cardimg/${f.foil && !FOIL_ANIM && f.frame_foil ? f.frame_foil : f.frame}?v=${AV}" alt="">
+      ${f.raid_icon ? `<img class="ricon" src="/cardimg/${f.raid_icon}?v=${AV}" alt="">` : ""}
+      ${f.orb ? `<img class="orb" src="/cardimg/${f.orb}?v=${AV}" alt="">` : ""}
+      ${st.cost != null && f.orb ? `<div class="cost">${esc(st.cost)}</div>` : ""}
+      <div class="name">${esc(f.name)}</div><div class="line">${f.slot ? `<span class="slot">${esc(f.slot)}</span>` : ""}${esc(f.line)}</div>
+      ${f.loot ? "" : `<div class="lstats">${FACE_STATS.map(stat).join("")}</div>
+      <div class="text">${faceText(f)}</div>
+      ${f.artist ? `<div class="artist">Illus.: ${esc(f.artist)}</div>` : ""}`}
+      ${f.foil && FOIL_ANIM ? `<img class="foilfx" src="/foilfx/foil_0030.png" alt="" style="mask-image:url(/foilmask/${id}.png);-webkit-mask-image:url(/foilmask/${id}.png)">` : ""}
+      ${f.text || f.loot ? `<img class="lore" src="/cardimg/lore_button_off.png?v=${AV}" alt="">` : ""}
+      <div class="code">${esc(f.code)}</div>
+    </div></div>`;
+}
+/* Drop the flavor unless rules + flavor fit in 4 lines, then shrink the rules text until it fits its box. */
+const faceFonts = document.fonts ? Promise.all(["12.8px", "bold 12px", "italic 12.8px"].map(f =>
+  document.fonts.load(`${f} "LoN Vera"`))).catch(() => {}) : Promise.resolve();
+let faceFontsReady = false;
+faceFonts.then(() => { faceFontsReady = true; });
+/* Faces are fitted when they come near the screen (closed <details>, long pages: never all at once). */
+const faceIO = "IntersectionObserver" in window ? new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting) { faceIO.unobserve(e.target); fitFace(e.target); }
+}, { rootMargin: "800px" }) : null;
+function fitFaces(root = document) {
+  if (!faceFontsReady) return void faceFonts.then(() => fitFaces(root));   /* measure with the real fonts */
+  for (const lc of root.querySelectorAll('.lc[data-fit="1"]')) faceIO ? faceIO.observe(lc) : fitFace(lc);
+}
+function fitFace(lc) {
+  if (lc.dataset.fit !== "1") return;
+  lc.dataset.fit = "0";
+  for (const n of lc.querySelectorAll(".name, .line")) {   /* the client shrinks long names */
+    let ns = parseFloat(getComputedStyle(n).fontSize);
+    while (n.scrollWidth > n.clientWidth + 1 && ns > 7) n.style.fontSize = (ns -= 0.5) + "px";
+  }
+  const el = lc.querySelector(".text");
+  if (!el) return;
+  const flv = el.querySelector(".flv"), rt = el.querySelector(".rt");
+  if (flv && (rt.offsetHeight / 16 + flv.offsetHeight / 18 > 4.2)) flv.remove();
+  let fs = 12.8;
+  while (el.scrollHeight > el.clientHeight + 1 && fs > 7) el.style.fontSize = (fs -= 0.5) + "px";
+  const x0 = el.getBoundingClientRect().left, sc = el.getBoundingClientRect().width / el.offsetWidth;
+  for (const p of el.querySelectorAll(".p")) {     /* a rules paragraph's first line starts at the left edge */
+    const m = document.createElement("span"); p.prepend(m);
+    const ind = (m.getBoundingClientRect().left - x0) / sc; m.remove();
+    if (ind > 0.5) p.style.textIndent = -ind + "px";
+  }
+}
+
+/* ---------------- card drawer ---------------- */
+function closeCard() {
+  if (!$("#drawer").classList.contains("open")) return;
+  $("#drawer").classList.remove("open");
+  history.replaceState(null, "", "#" + (lastView || "cards"));
+}
+async function openCard(id) {
+  $("#drawer").classList.add("open");
+  $("#sheet").innerHTML = `<div class="empty">Loading card ${esc(id)}…</div>`;
+  let c;
+  try { c = await api("/api/card/" + id); } catch (e) { $("#sheet").innerHTML = `<div class="empty">No card ${esc(id)}.</div>`; return; }
+  const skip = new Set(["id", "name", "subtitle", "type", "class", "rarity", "set", "number", "rules text", "flavor text", "traits",
+    "keywords", "slots", "actions", "built-in actions", "inherited", "raw", "own_keys", "parents", "printings", "art", "base_id", "parent", "kind", "face", ...STATS]);
+  const stats = STATS.filter(k => c[k] != null).map(k => `<div class="stat"><b>${esc(c[k])}</b><span>${k}</span></div>`).join("");
+  const chips = (arr, cls = "") => (arr || []).map(v => `<span class="chip ${cls}">${esc(v)}</span>`).join("");
+  const other = Object.entries(c).filter(([k, v]) => !skip.has(k) && !/^\d+$/.test(k));
+  const actRows = list => list.map(a => `<tr>
+      <td class="mono">${a.id}</td><td class="mono muted">${a.base ?? ""}${a.variant != null ? "/" + a.variant : ""}</td>
+      <td>${a.prompt ? esc(a.prompt) : `<span class="muted">${a.passive ? "passive" : "no text"}</span>`}
+        ${a.log ? `<div class="muted">${esc(a.log)}</div>` : ""}
+        <details><summary class="muted">properties</summary><pre>${esc(JSON.stringify(a.props))}</pre>
+        <div class="muted">rule IDs: ${a.rules.join(", ") || "none"}</div></details>
+        ${a.rules.length ? `<div class="say" data-id="${a.id}"><span class="muted">reading rules…</span></div>
+        <details class="rules" data-id="${a.id}"><summary class="muted">rule tree</summary><pre>loading…</pre></details>` : ""}</td></tr>`).join("");
+  const raw = Object.entries(c.raw).map(([k, v]) => `<tr><td class="mono">${k}</td>
+      <td class="mono">${esc(typeof v === "object" ? JSON.stringify(v) : v)}</td>
+      <td class="muted">${c.own_keys.includes(k) ? "own" : "inherited"}</td></tr>`).join("");
+  $("#sheet").innerHTML = `
+    <button class="close" onclick="closeCard()">Close</button>
+    <div class="head">
+      ${cardFace(c.id, c.face, 350, c.art)}
+      <div>
+        <h2>${esc(c.name || "(no name)")}</h2>
+        <div class="sub">${esc(c.subtitle || "")}</div>
+        <div>${chips([c.kind, c.class, c.rarity].filter(Boolean), "acc")}</div>
+        <div class="muted" style="margin-top:6px">ID <span class="mono">${c.id}</span>${c.set ? ` · set ${esc(c.set)}` : ""}${c.number != null ? ` #${esc(c.number)}` : ""}${c.base_id ? ` · reprint of ${cardLink(c.base_id)}` : ""}</div>
+        <div class="stats">${stats}</div>
+        <div>${chips(c.traits)}${chips(c.keywords, "acc")}${chips((c.slots || []).map(s => "slot: " + s))}</div>
+      </div>
+    </div>
+    ${c["rules text"] || c["flavor text"] ? `<div class="panel">${c["rules text"] ? `<div class="rules">${rulesHtml(c["rules text"])}</div>` : ""}
+      ${c["flavor text"] ? `<div class="flavor">${esc(c["flavor text"])}</div>` : ""}</div>` : ""}
+    ${other.length ? `<div class="panel"><h2>Details</h2><table>${other.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(Array.isArray(v) ? v.join(", ") : v)}</td></tr>`).join("")}</table></div>` : ""}
+    <div class="panel"><h2>Actions</h2>
+      ${c.actions.length ? `<table><tr><th>ID</th><th>base/variant</th><th>prompt · log line</th></tr>${actRows(c.actions)}</table>` : `<div class="muted">none</div>`}
+      ${c["built-in actions"].length ? `<h3>Built-in</h3><table>${actRows(c["built-in actions"])}</table>` : ""}
+    </div>
+    ${c.printings.length ? `<div class="panel"><h2>Other printings</h2><table>${c.printings.map(p => `<tr><td>${cardLink(p.id, p.name)}</td><td class="muted">${esc(p.subtitle)}</td><td>${esc(setName(p.set))}</td><td>${esc(p.rarity)}</td><td class="mono">${p.id}</td></tr>`).join("")}</table></div>` : ""}
+    <div class="panel"><h2>All properties</h2>
+      <div class="muted" style="margin-bottom:6px">Parents: ${c.parents.map(p => cardLink(p.id, p.name)).join(" → ") || "none"}</div>
+      <details><summary>${Object.keys(c.raw).length} keys (raw values, own or inherited)</summary>
+      <table><tr><th>key</th><th>value</th><th></th></tr>${raw}</table></details></div>`;
+  $("#sheet").scrollTop = 0;
+  fitFaces($("#sheet"));
+  loadRules(c.name);
+}
+
+/* Decoded rules (requirement = action property 20, effect = 12), loaded with the card:
+   the English sentences (rules_text.py) show under each action, the tree (rules.py)
+   sits in a collapsed "rule tree". Sentence lines are [depth, text]: depth 1 = a
+   label ("Usable when:", "Effect:"), 2+ = bullets, indented per level. */
+async function loadRules(title) {
+  for (const say of document.querySelectorAll("#sheet .say")) {
+    const id = say.dataset.id, tree = say.nextElementSibling.querySelector("pre");
+    try {
+      const r = await (await fetch(`/api/rules/${id}?title=${encodeURIComponent(title || "")}`)).json();
+      tree.textContent = r.text || r.error || "?";
+      say.innerHTML = (r.sentences || []).map(([d, t]) => d < 2
+        ? `<div class="say-label">${esc(t).replace(/^([^:]+:)/, "<b>$1</b>")}</div>`
+        : `<div class="say-line" style="padding-left:${(d - 2) * 18 + 14}px">${esc(t).replace(/\[([^\]]*)\]/g, '<span class="raw">[$1]</span>')}</div>`).join("")
+        || `<span class="muted">no rules</span>`;
+    } catch (e) { say.innerHTML = `<span class="muted">failed: ${esc(String(e))}</span>`; }
+  }
+}
+
+/* ---------------- sets ---------------- */
+function viewSets() {
+  const types = ["Unit", "Ability", "Item", "Tactic", "Quest", "Avatar"];
+  const rows = Object.keys(state.meta.sets).map(Number).sort((a, b) => a - b).map(n => {
+    const cs = state.cards.filter(c => c.set === n && !c.reprint);
+    const t = types.map(ty => `<td class="num">${cs.filter(c => c.type === ty).length || ""}</td>`).join("");
+    return `<tr><td class="num">${n}</td><td><a href="#cards/set=${n}">${esc(state.meta.sets[n])}</a></td><td class="num">${cs.length}</td>${t}
+      <td class="num">${cs.filter(c => c.art).length}</td></tr>`;
+  }).join("");
+  $("#main").innerHTML = `<div class="panel"><h2>Sets</h2>
+    <p class="muted">Set number = card property 73; names from each set's booster pack. Counts leave out reprints.</p>
+    <div style="overflow-x:auto"><table><tr><th class="num">#</th><th>Set</th><th class="num">records</th>${types.map(t => `<th class="num">${t}</th>`).join("")}<th class="num">with art</th></tr>${rows}</table></div></div>`;
+}
+
+/* ---------------- campaigns ---------------- */
+let campaignsCache = null;
+async function viewCampaigns() {
+  $("#main").innerHTML = `<div class="empty">Loading…</div>`;
+  campaignsCache ??= await api("/api/campaigns");
+  $("#main").innerHTML = `<div class="bar"><input type="search" id="cq" placeholder="Filter campaigns and scenarios"><span class="count" id="ccount"></span></div><div id="clist"></div>`;
+  const draw = () => {
+    const q = $("#cq").value.trim().toLowerCase();
+    const list = campaignsCache.filter(c => !q || JSON.stringify(c).toLowerCase().includes(q));
+    $("#ccount").textContent = `${list.length} campaigns`;
+    $("#clist").innerHTML = list.map(c => `<details class="panel"${q ? " open" : ""}><summary><b>${esc(c.title)}</b>
+        <span class="muted"> · ${c.scenarios.length} scenarios · progress key ${c.key}</span></summary>
+      ${c.description ? `<p class="muted">${esc(c.description)}</p>` : ""}
+      <table><tr><th>Scenario</th><th>Script</th><th>Reward cards</th></tr>
+      ${c.scenarios.map(s => `<tr><td><b>${esc(s.title)}</b><div class="muted">${esc(s.description)}</div></td>
+        <td class="mono">${esc(s.script)}</td>
+        <td>${s.rewards.map(r => `<div>${cardLink(r.id, r.name)} <span class="muted">${esc(r.classes.join(", "))}</span></div>`).join("") || `<span class="muted">none</span>`}
+        ${s.missing.length ? `<div class="muted">not found: ${esc(s.missing.join(", "))}</div>` : ""}</td></tr>`).join("")}
+      </table></details>`).join("");
+  };
+  $("#cq").oninput = draw;
+  draw();
+}
+
+/* ---------------- accounts ---------------- */
+async function viewAccounts(name) {
+  const users = await api("/api/accounts");
+  name = name || users[0];
+  $("#main").innerHTML = `<div class="cols"><div class="panel list">${users.map(u => `<a href="#accounts/${encodeURIComponent(u)}" class="${u === name ? "on" : ""}">${esc(u)}</a>`).join("") || `<span class="muted">No accounts yet.</span>`}</div><div id="acc"></div></div>`;
+  if (!name) return;
+  const a = await api("/api/account/" + encodeURIComponent(name));
+  const inst = list => list.length ? `<table><tr><th>Card</th><th class="num">count</th><th>instances</th></tr>${list.map(r => `<tr><td>${cardLink(r.id, r.name)}</td><td class="num">${r.count}</td><td class="mono muted">${r.instances.map(i => i.slice(1).join(":")).join(" ")}</td></tr>`).join("")}</table>` : `<div class="muted">none</div>`;
+  const rw = a.rewards;
+  $("#acc").innerHTML = `
+    <div class="panel"><h2>${esc(a.name)}</h2>
+      <h3>Account properties</h3><div class="muted">${esc(a.properties_source || "no stored properties")}</div>
+      ${a.properties.length ? `<table><tr><th>key</th><th>meaning</th><th>value</th></tr>${a.properties.map(p => `<tr><td class="mono">${p.key}</td><td>${esc(p.label)}</td><td class="mono">${esc(JSON.stringify(p.value))}</td></tr>`).join("")}</table>` : ""}
+    </div>
+    <div class="panel" id="coll"><h2>Collection</h2><div class="muted">loading…</div></div>
+    <div class="panel"><h2>Cards and products added</h2><div class="muted">On top of the default collection (every card ×4): scenario rewards, opened products, prizes.</div>${rw ? inst(rw.instances) : `<div class="muted">no rewards file</div>`}</div>
+    <div class="panel"><h2>Spent or opened</h2>${rw ? inst(rw.removed) : `<div class="muted">none</div>`}</div>
+    ${rw && rw.granted.length ? `<div class="panel"><h2>Scenario rewards granted</h2><table>${rw.granted.map(g => `<tr><td class="mono">${esc(g.what)}</td><td>${cardLink(g.id, g.name)}</td></tr>`).join("")}</table></div>` : ""}
+    <div class="panel"><h2>Saved decks</h2>${a.decks.length ? a.decks.map(d => deckHtml(d)).join("") : `<div class="muted">none saved in the Deck Builder</div>`}</div>`;
+  wireFaces($("#acc"));
+  let col;
+  try { col = await api("/api/collection/" + encodeURIComponent(name)); }
+  catch (e) { $("#coll").innerHTML = `<h2>Collection</h2><div class="muted">Couldn't load: ${esc(e.message)}</div>`; return; }
+  const draw = () => {
+    const only = $("#conly").checked, q = $("#cq2").value.trim().toLowerCase();
+    const list = col.cards.filter(c => (!only || c.added) && (!q || (byId()[c.id]?.name || c.name || "").toLowerCase().includes(q)))
+      .sort((a, b) => (byId()[a.id]?.name || a.name || "").localeCompare(byId()[b.id]?.name || b.name || ""));
+    $("#ccnt").textContent = `${list.length} cards${list.length > 240 ? " · first 240 shown" : ""}`;
+    $("#cgrid").innerHTML = faceStrip(list.slice(0, 240).map(c => [c.id, c.added ? `${c.count} (+${c.added})` : c.count, c.added ? "new" : "", c]), 120);
+    fitFaces($("#cgrid"));
+  };
+  $("#coll").innerHTML = `<h2>Collection</h2><div class="muted">${col.total} cards, ${col.distinct} different (${esc(col.note)}; ${col.added} added, ${col.removed} spent). Green badges: cards the account got on top of the base collection.</div>
+    <div class="bar" style="margin-top:8px"><input type="search" id="cq2" placeholder="Filter by name"><label class="chk"><input type="checkbox" id="conly" checked> only added cards</label><span class="count" id="ccnt"></span></div><div id="cgrid"></div>`;
+  $("#cq2").oninput = draw; $("#conly").onchange = draw;
+  $("#cgrid").onclick = e => { const x = e.target.closest(".ftile[data-id]"); if (x) location.hash = "card/" + x.dataset.id; };
+  draw();
+}
+
+boot().catch(e => { $("#main").innerHTML = `<div class="empty">Couldn't load: ${esc(e.message)}</div>`; });
+
+/* ---------------- shared: decks and face strips ---------------- */
+const byId = () => state._byId || (state._byId = Object.fromEntries(state.cards.map(c => [c.id, c])));
+function faceTile(id, width, badge = "", badgeCls = "", extra = null) {
+  const c = byId()[id] || (extra && extra.face ? { name: extra.name, face: extra.face, art: true, artId: extra.base } : null);
+  if (!c) return `<div class="ftile muted" style="width:${width}px">${id}</div>`;
+  return `<div class="ftile" data-id="${c.artId || id}" title="${esc(c.name)}">${badge !== "" ? `<span class="badge ${badgeCls}">${esc(badge)}</span>` : ""}${cardFace(c.artId || id, c.face, width, c.art)}</div>`;
+}
+function faceStrip(items, width = 120) {      /* items: [[id, badge, cls]] */
+  return `<div class="fgrid">${items.map(([id, b, cl, x]) => faceTile(id, width, b, cl, x)).join("")}</div>`;
+}
+function wireFaces(root) {
+  root.addEventListener("click", e => { const t = e.target.closest(".ftile[data-id]"); if (t) location.hash = "card/" + t.dataset.id; });
+  root.addEventListener("toggle", e => fitFaces(e.target), true);
+  fitFaces(root);
+}
+function deckHtml(d, open = false) {
+  if (d.error) return `<div>${esc(d.file)}: ${esc(d.error)}</div>`;
+  return `<details${open ? " open" : ""}><summary><b>${esc(d.name || d.file)}</b> <span class="muted">· ${d.size} cards · avatar ${esc(d.avatar.name)}${d.product ? " · product " + esc(d.product.name) : ""} · ${esc(d.file)}</span></summary>
+    <div style="margin:8px 0">Avatar: ${cardLink(d.avatar.id, d.avatar.name)} · Quests: ${d.quests.map(q => cardLink(q.id, q.name)).join(", ")}</div>
+    ${faceStrip([[d.avatar.id, ""], ...d.quests.map(q => [q.id, ""]), ...d.cards.map(c => [c.id, c.count + "×"])], 120)}</details>`;
+}
+
+/* ---------------- products ---------------- */
+async function viewProducts() {
+  $("#main").innerHTML = `<div class="empty">Loading products…</div>`;
+  const ps = await api("/api/products");
+  const kinds = { 2: "pack", 3: "deck", 4: "event pass" };
+  const body = p => p.contents === "deck" ? deckHtml(p.deck)
+    : p.contents === "booster" ? `<div>Rolled by the fake server: ${p.pools.map(x => `${x.per_pack} ${x.rarity.toLowerCase()}${x.per_pack > 1 ? "s" : ""} from ${x.pool}`).join(", ")} (layout is a guess; plus a chance of a loot card and a foil).</div>
+        ${p.pools.map(x => `<details><summary>${x.rarity} pool · ${x.pool} cards</summary>${faceStrip(x.ids.map(i => [i, ""]), 110)}</details>`).join("")}`
+    : p.kind === 4 ? `<div class="muted">Not opened: an entry fee for tournaments (spent when joining).</div>`
+    : `<div class="muted">Contents unknown: no deck file and not a set booster (the fake server can't open it).</div>`;
+  $("#main").innerHTML = `<div class="bar"><span class="count">${ps.length} products · ${ps.filter(p => p.contents !== "unknown").length} with known contents</span></div>
+    ${ps.map(p => `<div class="panel" style="display:flex;gap:16px;align-items:flex-start">
+      <img src="/art/${p.id}?v=${AV}" alt="" style="width:110px;border-radius:6px" loading="lazy" onerror="this.style.visibility='hidden'">
+      <div style="flex:1;min-width:0"><h2 style="margin-top:0">${cardLink(p.id, p.name)} <span class="muted">· ${esc(kinds[p.kind] || "kind " + p.kind)} · ${p.id}</span></h2>${body(p)}</div></div>`).join("")}`;
+  wireFaces($("#main"));
+}
+
+/* ---------------- shipped decks ---------------- */
+async function viewDecks() {
+  $("#main").innerHTML = `<div class="empty">Loading decks…</div>`;
+  const ds = await api("/api/decks");
+  $("#main").innerHTML = `<div class="panel"><h2>Decks shipped with the client</h2><div class="muted">data/decks/*.eqd: starter and tournament decks (file name = product ID) and the four class starters the tutorial and Skirmish use.</div></div>
+    <div class="panel">${ds.map(d => deckHtml(d)).join("")}</div>`;
+  wireFaces($("#main"));
+}
+
+/* ---------------- rules search ---------------- */
+async function viewRules(arg) {
+  const f = state.rq || (state.rq = { q: "", timing: "", all: false });
+  if (arg) for (const kv of arg.split("&")) { const [k, v] = kv.split("="); if (k === "q") f.q = v || ""; if (k === "t") f.timing = v || ""; }
+  let timings = [];
+  try { timings = await api("/api/timings"); } catch (e) {}
+  if (!timings.length) setTimeout(() => { if (lastView === "rules" && !$("#rt option + option")) viewRules(); }, 4000);
+  $("#main").innerHTML = `<div class="bar">
+      <input type="search" id="rq" placeholder="Words in the English rules, e.g. “deal 1 damage”, “level token”, “shift”" value="${esc(f.q)}">
+      <select id="rt"><option value="">Any timing</option>${timings.map(t => `<option value="${t.id}"${String(t.id) === f.timing ? " selected" : ""}>${esc(t.name)} (${t.id})</option>`).join("")}</select>
+      <label class="chk"><input type="checkbox" id="rall"${f.all ? " checked" : ""}> include built-in rules</label>
+      <span class="count" id="rcount"></span></div><div id="rres"></div>`;
+  const run = async () => {
+    if (!f.q.trim() && !f.timing) { $("#rres").innerHTML = `<div class="empty">Type some words or pick a timing. The search reads the same English sentences as the card drawer, so “defender wins”, “heal”, “cost by” all work.</div>`; $("#rcount").textContent = ""; return; }
+    const r = await api(`/api/search?q=${encodeURIComponent(f.q)}&timing=${f.timing}&all=${f.all ? 1 : 0}`);
+    if (r.building) { $("#rres").innerHTML = `<div class="empty">Building the rules index (about 15 s)…</div>`; setTimeout(run, 2000); return; }
+    $("#rcount").textContent = `${r.cards} cards · ${r.actions} actions${r.results.length < r.cards ? " · first " + r.results.length + " shown" : ""}`;
+    $("#rres").innerHTML = faceStrip(r.results.map(x => [x.id, x.actions.length > 1 ? x.actions.length : ""]), 150);
+    fitFaces($("#rres"));
+  };
+  let t;
+  $("#rq").oninput = e => { f.q = e.target.value; clearTimeout(t); t = setTimeout(run, 350); };
+  $("#rt").onchange = e => { f.timing = e.target.value; run(); };
+  $("#rall").onchange = e => { f.all = e.target.checked; run(); };
+  $("#rres").onclick = e => { const x = e.target.closest(".ftile[data-id]"); if (x) location.hash = "card/" + x.dataset.id; };
+  run();
+}
+
+/* ---------------- message strings ---------------- */
+async function viewMessages() {
+  const f = state.mq || (state.mq = { q: "" });
+  $("#main").innerHTML = `<div class="bar"><input type="search" id="mq" placeholder="Search message strings (text or ID)" value="${esc(f.q)}"><span class="count" id="mcount"></span></div><div class="panel" id="mres"></div>`;
+  const run = async () => {
+    const r = await api(`/api/messages?q=${encodeURIComponent(f.q)}&n=400`);
+    $("#mcount").textContent = `${r.matches} of ${r.total} messages${r.matches > r.results.length ? " · first " + r.results.length + " shown" : ""}`;
+    $("#mres").innerHTML = `<table><tr><th>ID</th><th>text</th></tr>${r.results.map(m => `<tr><td class="mono">${m.id}</td><td class="msgtext">${esc(m.text)}</td></tr>`).join("")}</table>`;
+  };
+  let t;
+  $("#mq").oninput = e => { f.q = e.target.value; clearTimeout(t); t = setTimeout(run, 300); };
+  run();
+}
+</script>
+</body>
+</html>

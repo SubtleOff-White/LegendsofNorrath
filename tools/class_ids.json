@@ -1,0 +1,1458 @@
+{
+ "1": [
+  "PersistentRoot"
+ ],
+ "2": [
+  "PersistentComponent"
+ ],
+ "3": [
+  "Archetype"
+ ],
+ "5": [
+  "RuleSetData"
+ ],
+ "18": [
+  "Action"
+ ],
+ "19": [
+  "FormatSpecificData"
+ ],
+ "22": [
+  "ValueData"
+ ],
+ "23": [
+  "PropertySet"
+ ],
+ "25": [
+  "Expression"
+ ],
+ "26": [
+  "AndExpression"
+ ],
+ "27": [
+  "OrExpression"
+ ],
+ "28": [
+  "IfThenExpression"
+ ],
+ "29": [
+  "LessThanExpression"
+ ],
+ "30": [
+  "GreaterThanExpression"
+ ],
+ "31": [
+  "EqualToExpression"
+ ],
+ "32": [
+  "GreaterEqualExpression"
+ ],
+ "33": [
+  "LessEqualExpression"
+ ],
+ "34": [
+  "NotEqualToExpression"
+ ],
+ "35": [
+  "EachExpression"
+ ],
+ "36": [
+  "AddExpression"
+ ],
+ "37": [
+  "SubtractExpression"
+ ],
+ "38": [
+  "MultiplyExpression"
+ ],
+ "39": [
+  "ExpressionTreeNode"
+ ],
+ "40": [
+  "ValueNode"
+ ],
+ "41": [
+  "QueryNode"
+ ],
+ "43": [
+  "QueryPropertiesNode"
+ ],
+ "44": [
+  "ActionNode"
+ ],
+ "46": [
+  "Deck"
+ ],
+ "47": [
+  "LastActionQueryNode"
+ ],
+ "48": [
+  "EmitTextMessageNode"
+ ],
+ "49": [
+  "ActionPlayNode"
+ ],
+ "50": [
+  "NegateExpression"
+ ],
+ "51": [
+  "CollectionData"
+ ],
+ "52": [
+  "CollectionItem"
+ ],
+ "53": [
+  "QueryPlayabilityNode"
+ ],
+ "54": [
+  "NetworkCommand"
+ ],
+ "55": [
+  "GameCommand"
+ ],
+ "56": [
+  "GameCommand_IntroduceCard"
+ ],
+ "57": [
+  "GameCommand_CardPlayed"
+ ],
+ "58": [
+  "GameCommand_SelectDeckForPlayer"
+ ],
+ "59": [
+  "GameCommand_ActionPlayed"
+ ],
+ "60": [
+  "GameCommand_CardSelected"
+ ],
+ "61": [
+  "GameCommand_CardDeSelected"
+ ],
+ "62": [
+  "GameCommand_ButtonPressed"
+ ],
+ "63": [
+  "GameCommand_StateSpecificMessage"
+ ],
+ "64": [
+  "GameCommand_OutOfSync"
+ ],
+ "65": [
+  "GameCommand_SetPlayer"
+ ],
+ "66": [
+  "GameCommand_SetObserverMode"
+ ],
+ "67": [
+  "GameCommand_SetupGame"
+ ],
+ "68": [
+  "GameCommand_DrawCards"
+ ],
+ "69": [
+  "GameCommand_OutOfCards"
+ ],
+ "70": [
+  "GameCommand_BeginCardPlayed"
+ ],
+ "71": [
+  "GameCommand_DragStopped"
+ ],
+ "72": [
+  "GameCommand_BatchControl"
+ ],
+ "73": [
+  "GameCommand_SynchPoint"
+ ],
+ "74": [
+  "SetEnvironmentNode"
+ ],
+ "75": [
+  "TargetQueryNode"
+ ],
+ "76": [
+  "PileQueryNode"
+ ],
+ "77": [
+  "LoginCommand"
+ ],
+ "78": [
+  "LoginCommand_GetChallenge"
+ ],
+ "79": [
+  "LoginCommand_SendChallenge"
+ ],
+ "80": [
+  "LoginCommand_RespondToChallenge"
+ ],
+ "81": [
+  "LoginCommand_Results"
+ ],
+ "82": [
+  "SynchronizationCommand"
+ ],
+ "83": [
+  "SynchronizationCommand_Start"
+ ],
+ "84": [
+  "SynchronizationCommand_StartInstances"
+ ],
+ "85": [
+  "SynchronizationCommand_SendInstances"
+ ],
+ "86": [
+  "SynchronizationCommand_Complete"
+ ],
+ "87": [
+  "SynchronizationCommand_Update"
+ ],
+ "91": [
+  "LobbyCommand"
+ ],
+ "92": [
+  "LobbyCommand_Join"
+ ],
+ "93": [
+  "LobbyCommand_Leave"
+ ],
+ "94": [
+  "LobbyCommand_AddGroups"
+ ],
+ "95": [
+  "LobbyCommand_RemoveGroups"
+ ],
+ "96": [
+  "LobbyCommand_ConfigureGroup"
+ ],
+ "97": [
+  "LobbyCommand_SendText"
+ ],
+ "98": [
+  "MatchCommand"
+ ],
+ "99": [
+  "MatchCommand_SetReady"
+ ],
+ "100": [
+  "MatchCommand_SetBid"
+ ],
+ "101": [
+  "MatchCommand_SelectDeck"
+ ],
+ "102": [
+  "MatchCommand_SelectStartPosition"
+ ],
+ "103": [
+  "Lobby"
+ ],
+ "104": [
+  "Match"
+ ],
+ "105": [
+  "NetworkCommand_UpdateLag"
+ ],
+ "106": [
+  "LobbyCommand_BulkJoin"
+ ],
+ "107": [
+  "NetworkCommand_ErrorMsg"
+ ],
+ "108": [
+  "LobbyCommand_AddBuddies"
+ ],
+ "109": [
+  "LobbyCommand_RemoveBuddies"
+ ],
+ "110": [
+  "LobbyCommand_AddIgnore"
+ ],
+ "111": [
+  "LobbyCommand_RemoveIgnore"
+ ],
+ "112": [
+  "NetworkCommand_Ping"
+ ],
+ "113": [
+  "AccountCommand"
+ ],
+ "114": [
+  "AccountCommand_IntroduceAccount"
+ ],
+ "115": [
+  "MoveActionNode"
+ ],
+ "116": [
+  "MatchCommand_LaunchGame"
+ ],
+ "117": [
+  "GameCommand_ReadyForStartOfGame"
+ ],
+ "118": [
+  "AccountCommand_SetPreferences"
+ ],
+ "119": [
+  "AccountCommand_ChangePassword"
+ ],
+ "124": [
+  "MatchCommand_SetMatchState"
+ ],
+ "125": [
+  "MatchCommand_BidPlaced"
+ ],
+ "127": [
+  "MinExpression"
+ ],
+ "128": [
+  "GameCommand_RevealCards"
+ ],
+ "130": [
+  "GameCommand_DiscardCard"
+ ],
+ "131": [
+  "Exception"
+ ],
+ "132": [
+  "GameCommand_FatalError"
+ ],
+ "133": [
+  "NetworkCommand_QueryDisconnect"
+ ],
+ "134": [
+  "NetworkCommand_ConnectionTimedout"
+ ],
+ "135": [
+  "IsBorneByExpression"
+ ],
+ "136": [
+  "NetworkCommand_SystemMessage"
+ ],
+ "137": [
+  "LobbyCommand_ChangeStatus"
+ ],
+ "138": [
+  "LobbyCommand_GameServiceError"
+ ],
+ "139": [
+  "GameCommand_LostPlayer"
+ ],
+ "140": [
+  "GameCommand_EndObserverMode"
+ ],
+ "141": [
+  "SynchronizationCommand_StartDelivery"
+ ],
+ "142": [
+  "SynchronizationCommand_ProcessFulfillment"
+ ],
+ "143": [
+  "SynchronizationCommand_RemoveInstances"
+ ],
+ "144": [
+  "GameCommand_ReplaceCard"
+ ],
+ "145": [
+  "MaxExpression"
+ ],
+ "146": [
+  "TradeCommand"
+ ],
+ "147": [
+  "TradeCommand_IssueTradeRequest"
+ ],
+ "148": [
+  "TradeCommand_AcceptTradeRequest"
+ ],
+ "149": [
+  "TradeCommand_AddCardToTrade"
+ ],
+ "150": [
+  "TradeCommand_AcceptTrade"
+ ],
+ "151": [
+  "TradeCommand_RemoveCardFromTrade"
+ ],
+ "152": [
+  "TradeCommand_CancelTradeRequest"
+ ],
+ "153": [
+  "TradeCommand_EndTradeSession"
+ ],
+ "154": [
+  "TradeCommand_ClearTrade"
+ ],
+ "155": [
+  "TradeCommand_FinalAcceptTrade"
+ ],
+ "156": [
+  "TradeCommand_SetupFinalTradeAccept"
+ ],
+ "157": [
+  "TradeCommand_ClearAcceptState"
+ ],
+ "158": [
+  "GameCommand_CanPrevent"
+ ],
+ "160": [
+  "GameCommand_ConcedeGame"
+ ],
+ "161": [
+  "GameCommand_AcceptDraw"
+ ],
+ "162": [
+  "GameCommand_OfferDraw"
+ ],
+ "163": [
+  "LobbyCommand_AdjournedGame"
+ ],
+ "164": [
+  "LobbyCommand_RemoveAdjournedGame"
+ ],
+ "165": [
+  "GameCommand_FinishMultiaction"
+ ],
+ "166": [
+  "CTP::Game"
+ ],
+ "167": [
+  "PlayElement"
+ ],
+ "168": [
+  "Card"
+ ],
+ "169": [
+  "AttributeModifier"
+ ],
+ "170": [
+  "EvaluationEnvironment",
+  "EventEnvironment"
+ ],
+ "171": [
+  "ValidAttrModFilter"
+ ],
+ "172": [
+  "PlayArea"
+ ],
+ "173": [
+  "PilePlayArea"
+ ],
+ "174": [
+  "PlayerPlayArea"
+ ],
+ "178": [
+  "CommandObject"
+ ],
+ "179": [
+  "CommandObject_AddKeyword"
+ ],
+ "180": [
+  "CommandObject_RemoveKeyword"
+ ],
+ "181": [
+  "CommandObject_ModifyProperty"
+ ],
+ "182": [
+  "CommandObject_Shuffle"
+ ],
+ "183": [
+  "CommandObject_AddToken"
+ ],
+ "184": [
+  "CommandObject_RemoveToken"
+ ],
+ "186": [
+  "CommandObject_CancelCommand"
+ ],
+ "187": [
+  "CommandObject_Attach"
+ ],
+ "190": [
+  "CommandObject_Kill"
+ ],
+ "193": [
+  "CommandObject_DrawCard"
+ ],
+ "197": [
+  "CommandObject_Discard"
+ ],
+ "198": [
+  "CommandObject_Prevent"
+ ],
+ "201": [
+  "CommandObject_Move"
+ ],
+ "202": [
+  "CommandObject_InstallActionMap"
+ ],
+ "203": [
+  "CommandObject_UnInstallActionMap"
+ ],
+ "206": [
+  "CommandObject_PlayCard"
+ ],
+ "207": [
+  "CommandObject_ChainedAction"
+ ],
+ "208": [
+  "CommandObject_Reveal"
+ ],
+ "209": [
+  "CommandObject_MultiAction"
+ ],
+ "210": [
+  "CommandObject_GameProperties"
+ ],
+ "211": [
+  "CommandObject_EmitTextMessage"
+ ],
+ "212": [
+  "CommandObject_InstallActionFilter"
+ ],
+ "213": [
+  "ValidActionFilter"
+ ],
+ "214": [
+  "CommandObject_GetTarget"
+ ],
+ "217": [
+  "CommandObject_AddSuppressEffect"
+ ],
+ "218": [
+  "CommandObject_RemoveSuppressEffect"
+ ],
+ "219": [
+  "CommandObject_AddAttrModFilter"
+ ],
+ "220": [
+  "CommandObject_RemoveAttrModFilter"
+ ],
+ "221": [
+  "CommandObject_DiscardPile"
+ ],
+ "222": [
+  "CommandObject_SendCardIntroductions"
+ ],
+ "224": [
+  "CommandObject_CustomChoiceDialog"
+ ],
+ "225": [
+  "CommandObject_AddGameText"
+ ],
+ "226": [
+  "CommandObject_RemoveInheritedGameText"
+ ],
+ "227": [
+  "CommandObject_MultiPlayer"
+ ],
+ "232": [
+  "GameTurn"
+ ],
+ "233": [
+  "StateMachine"
+ ],
+ "234": [
+  "StateMachineState"
+ ],
+ "245": [
+  "CancellableStateMachineState"
+ ],
+ "247": [
+  "PlayCardState"
+ ],
+ "249": [
+  "DoublePassState"
+ ],
+ "250": [
+  "GetTargetState"
+ ],
+ "251": [
+  "ActionPlayedState"
+ ],
+ "252": [
+  "ProcessEventEmissionState"
+ ],
+ "253": [
+  "HandleResponseState"
+ ],
+ "254": [
+  "MultiActionState"
+ ],
+ "255": [
+  "RevealState"
+ ],
+ "256": [
+  "ChainedActionState"
+ ],
+ "258": [
+  "CustomChoiceDialogState"
+ ],
+ "259": [
+  "MultiPlayerState"
+ ],
+ "261": [
+  "Player"
+ ],
+ "262": [
+  "GameCommand_SendSerializedGame"
+ ],
+ "263": [
+  "GameCommand_AcceptAdjournment"
+ ],
+ "264": [
+  "GameCommand_OfferAdjournment"
+ ],
+ "265": [
+  "LobbyCommand_OfferAdjournedGame"
+ ],
+ "266": [
+  "LobbyCommand_AcceptAdjournedGame"
+ ],
+ "267": [
+  "GameCommand_RemovePlayer"
+ ],
+ "270": [
+  "TradeCommand_ChangeTradeSession"
+ ],
+ "271": [
+  "SynchronizationCommand_SetDesired"
+ ],
+ "272": [
+  "TradeCommand_StartTradeSync"
+ ],
+ "273": [
+  "TradeCommand_LockTrade"
+ ],
+ "274": [
+  "DivideExpression"
+ ],
+ "275": [
+  "AlternateMultiActionState"
+ ],
+ "276": [
+  "CommandObject_AlternateMultiAction"
+ ],
+ "277": [
+  "AccountCommand_BulkIntroduceAccount"
+ ],
+ "278": [
+  "NetworkCommand_Disconnect"
+ ],
+ "279": [
+  "LobbyCommand_ChangeBulkStatus"
+ ],
+ "280": [
+  "LobbyCommand_SendPing"
+ ],
+ "281": [
+  "LobbyCommand_NotifyOfIgnore"
+ ],
+ "283": [
+  "LobbyCommand_RequestAddBuddy"
+ ],
+ "284": [
+  "LobbyCommand_RespondAddBuddy"
+ ],
+ "285": [
+  "LobbyCommand_AddIgnoreByName"
+ ],
+ "286": [
+  "LobbyCommand_AddIgnoreByNameResponse"
+ ],
+ "289": [
+  "LobbyCommand_NotifyOfBuddy"
+ ],
+ "290": [
+  "AccountCommand_BulkBriefIntroduceAccount"
+ ],
+ "291": [
+  "LobbyCommand_ChangeLobbyDisplay"
+ ],
+ "292": [
+  "LobbyCommand_DisplayStats"
+ ],
+ "293": [
+  "LobbyCommand_UpdateTournament"
+ ],
+ "294": [
+  "MatchCommand_SetBulkMatchState"
+ ],
+ "295": [
+  "MatchCommand_SetTimer"
+ ],
+ "296": [
+  "LobbyCommand_InfoEnumMessage"
+ ],
+ "297": [
+  "AccountCommand_GetAccountInfo"
+ ],
+ "298": [
+  "LobbyCommand_Concede"
+ ],
+ "299": [
+  "LobbyCommand_SetTournament"
+ ],
+ "300": [
+  "LobbyCommand_StartTournamentRound"
+ ],
+ "301": [
+  "SynchronizationCommand_AddNonTradable"
+ ],
+ "302": [
+  "SynchronizationCommand_RemoveNonTradable"
+ ],
+ "303": [
+  "LobbyCommand_SetDraft"
+ ],
+ "304": [
+  "LobbyCommand_SelectCard"
+ ],
+ "305": [
+  "LobbyCommand_SetDraftReady"
+ ],
+ "306": [
+  "LobbyCommand_SetupDraft"
+ ],
+ "307": [
+  "LobbyCommand_SelectTournamentDeck"
+ ],
+ "308": [
+  "GameCommand_Reshuffle"
+ ],
+ "309": [
+  "LoginCommand_DisplayMOTD"
+ ],
+ "310": [
+  "ReshuffleState"
+ ],
+ "311": [
+  "CommandObject_Reshuffle"
+ ],
+ "312": [
+  "NetworkCommand_Time"
+ ],
+ "313": [
+  "SynchronizationCommand_ProcessBulkFulfillment"
+ ],
+ "314": [
+  "GameCommand_FinishCustomChoice"
+ ],
+ "315": [
+  "CommandObject_Clone"
+ ],
+ "316": [
+  "SynchronizationCommand_SetModID"
+ ],
+ "317": [
+  "CloneState"
+ ],
+ "318": [
+  "PickListState"
+ ],
+ "319": [
+  "CommandObject_PickList"
+ ],
+ "320": [
+  "GameCommand_ValueList"
+ ],
+ "322": [
+  "GameCommand_ForceEndGetTarget"
+ ],
+ "323": [
+  "LoginCommand_GuestLogin"
+ ],
+ "325": [
+  "GameCommand_PrePass"
+ ],
+ "326": [
+  "GameCommand_PrePassCancel"
+ ],
+ "327": [
+  "CommandObject_SuppressGameText"
+ ],
+ "328": [
+  "CommandObject_PushPhase"
+ ],
+ "329": [
+  "CommandObject_DummyEvent"
+ ],
+ "330": [
+  "DiscardCardState"
+ ],
+ "331": [
+  "PlaySingleCardState"
+ ],
+ "335": [
+  "LobbyCommand_SetLeagueCards"
+ ],
+ "336": [
+  "LobbyCommand_SetLeagueInfo"
+ ],
+ "337": [
+  "MessageText"
+ ],
+ "338": [
+  "LobbyCommand_ChallengeLeaguePlayer"
+ ],
+ "339": [
+  "LobbyCommand_ChallengeLeaguePlayerResponse"
+ ],
+ "340": [
+  "LobbyCommand_JoinLeague"
+ ],
+ "341": [
+  "LobbyCommand_LeaveLeague"
+ ],
+ "342": [
+  "LobbyCommand_AddBooster"
+ ],
+ "343": [
+  "LobbyCommand_BuyLeagueActions"
+ ],
+ "345": [
+  "CommandObject_SetProperty"
+ ],
+ "346": [
+  "LobbyCommand_SetLeagueCollection"
+ ],
+ "347": [
+  "LobbyCommand_AddLeagueCards"
+ ],
+ "348": [
+  "TradeCommand_SetTradeAllowed"
+ ],
+ "349": [
+  "DivideRoundExpression"
+ ],
+ "350": [
+  "InstanceID"
+ ],
+ "352": [
+  "LobbyCommand_DeleteAdjournedGame"
+ ],
+ "359": [
+  "ArgTree"
+ ],
+ "360": [
+  "DeckCommand"
+ ],
+ "361": [
+  "DeckCommand_AddOnlineDeck"
+ ],
+ "362": [
+  "DeckCommand_DeleteOnlineDeck"
+ ],
+ "363": [
+  "DeckCommand_PopulateOnlineDeckData"
+ ],
+ "364": [
+  "LobbyCommand_SetFlag"
+ ],
+ "365": [
+  "DrawCardState"
+ ],
+ "366": [
+  "MacroNode"
+ ],
+ "367": [
+  "RepeatExpression"
+ ],
+ "368": [
+  "SumExpression"
+ ],
+ "369": [
+  "CommandObject_InstallAction"
+ ],
+ "370": [
+  "ConcatExpression"
+ ],
+ "371": [
+  "CommandObject_IntroduceCard"
+ ],
+ "372": [
+  "IntroduceCardState"
+ ],
+ "373": [
+  "CommandObject_RemoveProperty"
+ ],
+ "374": [
+  "PhaseState"
+ ],
+ "375": [
+  "CommandObject_ReadyCard"
+ ],
+ "376": [
+  "CommandObject_UnreadyCard"
+ ],
+ "377": [
+  "ReturnValueMap"
+ ],
+ "378": [
+  "GetSimultaneousTargetState"
+ ],
+ "379": [
+  "ExecuteRuleState"
+ ],
+ "380": [
+  "WhileExpression"
+ ],
+ "381": [
+  "ModulusExpression"
+ ],
+ "382": [
+  "CommandObject_Pause"
+ ],
+ "383": [
+  "GameCommand_GameOverReached"
+ ],
+ "384": [
+  "CommandObject_SetPhaseDialog"
+ ],
+ "385": [
+  "CommandObject_LoseGame"
+ ],
+ "386": [
+  "CommandObject_WinGame"
+ ],
+ "387": [
+  "CommandObject_EmitSound"
+ ],
+ "388": [
+  "Guild"
+ ],
+ "389": [
+  "Poll"
+ ],
+ "390": [
+  "PollChoice"
+ ],
+ "391": [
+  "PollCommand"
+ ],
+ "392": [
+  "PollCommand_AddPoll"
+ ],
+ "393": [
+  "PollCommand_AddPollControl"
+ ],
+ "394": [
+  "PollCommand_PollResponse"
+ ],
+ "395": [
+  "CommandObject_InfoBox"
+ ],
+ "396": [
+  "CommandObject_WaitFor"
+ ],
+ "397": [
+  "TradeCommand_AcceptPostedTrade"
+ ],
+ "398": [
+  "TradeCommand_AddPostedTrade"
+ ],
+ "399": [
+  "TradeCommand_CancelPostedTrade"
+ ],
+ "400": [
+  "TradeCommand_EndPostedTrades"
+ ],
+ "401": [
+  "TradeCommand_RequestPostedTrades"
+ ],
+ "402": [
+  "TradeCommand_StartPostedTrades"
+ ],
+ "403": [
+  "TradeCommand_TransferPostedTrade"
+ ],
+ "404": [
+  "PostedTrade"
+ ],
+ "405": [
+  "TradeCommand_PostedTradeError"
+ ],
+ "406": [
+  "WhileState"
+ ],
+ "407": [
+  "CommandObject_While"
+ ],
+ "408": [
+  "LoginCommand_RegisterUsername"
+ ],
+ "409": [
+  "LoginCommand_RegisterUsernameResults"
+ ],
+ "410": [
+  "LoginCommand_SendPassword"
+ ],
+ "411": [
+  "LoginCommand_SendSessionID"
+ ],
+ "412": [
+  "LobbyCommand_UpdateLobbyStats"
+ ],
+ "413": [
+  "GatewayCommand"
+ ],
+ "414": [
+  "GatewayCommand_GetConnectionServer"
+ ],
+ "415": [
+  "AccountCommand_SetCampaignStatus"
+ ],
+ "416": [
+  "NetworkCommand_Gift"
+ ],
+ "417": [
+  "GuildCommand"
+ ],
+ "418": [
+  "GuildCommand_EndGuilds"
+ ],
+ "419": [
+  "GuildCommand_RequestGuilds"
+ ],
+ "420": [
+  "GuildCommand_StartGuilds"
+ ],
+ "421": [
+  "GuildCommand_TransferGuild"
+ ],
+ "422": [
+  "GuildCommand_CreateGuild"
+ ],
+ "423": [
+  "GuildCommand_LeaveGuild"
+ ],
+ "424": [
+  "GuildCommand_AskToJoinGuild"
+ ],
+ "425": [
+  "GuildCommand_AskToJoinGuildResponse"
+ ],
+ "426": [
+  "GuildCommand_Kick"
+ ],
+ "427": [
+  "GuildCommand_Notify"
+ ],
+ "428": [
+  "GuildCommand_Remove"
+ ],
+ "429": [
+  "GuildCommand_SetListenStatus"
+ ],
+ "431": [
+  "TradeCommand_SetListenStatus"
+ ],
+ "432": [
+  "AccountCommand_RedeemCode"
+ ],
+ "433": [
+  "HasPropertyExpression"
+ ],
+ "434": [
+  "LoginCommand_ForgotPassword"
+ ],
+ "435": [
+  "LoginCommand_ForgotPasswordResults"
+ ],
+ "436": [
+  "GetTopCardState"
+ ],
+ "437": [
+  "CommandObject_GetTopCard"
+ ],
+ "438": [
+  "CommandObject_RemoveInstalledAction"
+ ],
+ "439": [
+  "ECommCommand"
+ ],
+ "440": [
+  "ECommCommand_OrderHistory"
+ ],
+ "441": [
+  "ECommCommand_RedeemItemGrant"
+ ],
+ "442": [
+  "Order"
+ ],
+ "443": [
+  "OrderItem"
+ ],
+ "444": [
+  "AccountCommand_SetOptIn"
+ ],
+ "445": [
+  "LobbyCommand_SendUChatError"
+ ],
+ "446": [
+  "LobbyCommand_SendUChatText"
+ ],
+ "447": [
+  "ArchCommand"
+ ],
+ "448": [
+  "ArchCommand_GetArchetypeID"
+ ],
+ "449": [
+  "ArchCommand_StoreArchetype"
+ ],
+ "450": [
+  "ArchCommand_DeleteArchetype"
+ ],
+ "451": [
+  "ArchCommand_AddArchetypesToDB"
+ ],
+ "452": [
+  "ArchCommand_ValidateUsername"
+ ],
+ "453": [
+  "Campaign"
+ ],
+ "454": [
+  "CampaignScenario"
+ ],
+ "455": [
+  "CommandObject_CreateCard"
+ ],
+ "456": [
+  "NetworkCommand_EULA"
+ ],
+ "457": [
+  "NetworkCommand_News"
+ ],
+ "458": [
+  "NetworkCommand_LeaderBoardData"
+ ],
+ "459": [
+  "AccountCommand_GetAccountsByPartialName"
+ ],
+ "460": [
+  "LobbyCommand_StartTournamentMsg"
+ ],
+ "461": [
+  "GuildCommand_GetGuildsByPartialName"
+ ],
+ "462": [
+  "AccountCommand_ModifyRestrictions"
+ ],
+ "463": [
+  "LobbyCommand_SetDraftedCards"
+ ],
+ "464": [
+  "GuildCommand_Chat"
+ ],
+ "465": [
+  "GuildCommand_ModifyGuildStatus"
+ ],
+ "466": [
+  "GuildCommand_SetMOTD"
+ ],
+ "467": [
+  "GuildCommand_ShowMOTD"
+ ],
+ "468": [
+  "GuildCommand_SetMOTDResponse"
+ ],
+ "469": [
+  "ArchCommand_SetEnabledArchetypes"
+ ],
+ "470": [
+  "MatchCommand_SetDeckArchetype"
+ ],
+ "471": [
+  "GameCommand_EndGame"
+ ],
+ "472": [
+  "CommandObject_UIEffect"
+ ],
+ "473": [
+  "InstanceSubID"
+ ],
+ "474": [
+  "InstanceSubIDFlags"
+ ],
+ "475": [
+  "SynchronizationCommand_ChangeFlags"
+ ],
+ "476": [
+  "SynchronizationCommand_LockTournament"
+ ],
+ "477": [
+  "SynchronizationCommand_UnlockTournament"
+ ],
+ "478": [
+  "EventCommand"
+ ],
+ "479": [
+  "EventCommand_SetReady"
+ ],
+ "480": [
+  "Achievement"
+ ],
+ "481": [
+  "AccountCommand_NotifyAchievement"
+ ],
+ "482": [
+  "AccountCommand_SendAchievementList"
+ ],
+ "483": [
+  "AccountCommand_RequestGameplayAchievement"
+ ],
+ "484": [
+  "ProcessEventEmissionStateForActivePlayer"
+ ],
+ "485": [
+  "AccountCommand_ValidateUsername"
+ ],
+ "486": [
+  "MatchCommand_InitiateChallenge"
+ ],
+ "487": [
+  "AccountCommand_RecordSinglePlayerGame"
+ ],
+ "488": [
+  "AccountCommand_SetChallengeStatus"
+ ],
+ "489": [
+  "UChatCommand_RequestAddFriend"
+ ],
+ "490": [
+  "UChatCommand_RequestAddIgnore"
+ ],
+ "491": [
+  "UChatCommand_RequestFriendConfirm"
+ ],
+ "492": [
+  "UChatCommand_RequestFriendStatus"
+ ],
+ "493": [
+  "UChatCommand_RequestIgnoreStatus"
+ ],
+ "494": [
+  "UChatCommand_RequestRemoveFriend"
+ ],
+ "495": [
+  "UChatCommand_RequestRemoveIgnore"
+ ],
+ "496": [
+  "UChatCommand_RequestSetFriendComment"
+ ],
+ "497": [
+  "UChatCommand_OnReceiveFriendConfirmRequest"
+ ],
+ "498": [
+  "UChatCommand_OnReceiveFriendConfirmResponse"
+ ],
+ "499": [
+  "UChatCommand_OnReceiveFriendLogin"
+ ],
+ "500": [
+  "UChatCommand_OnReceiveFriendLogout"
+ ],
+ "501": [
+  "AccountCommand_RequestAvatarImages"
+ ],
+ "502": [
+  "AccountCommand_SendAvatarImage"
+ ],
+ "503": [
+  "AccountCommand_UploadAvatarImage"
+ ],
+ "504": [
+  "UChatCommand"
+ ],
+ "505": [
+  "FriendStatus"
+ ],
+ "506": [
+  "IgnoreStatus"
+ ],
+ "507": [
+  "NetworkCommand_SessionKick"
+ ],
+ "508": [
+  "NetworkCommand_PendingSessionKick"
+ ],
+ "509": [
+  "UChatCommand_RequestAddFriendReciprocate"
+ ],
+ "510": [
+  "UChatCommand_RequestFriendConfirmReciprocate"
+ ],
+ "511": [
+  "UChatCommand_RequestRemoveFriendReciprocate"
+ ],
+ "512": [
+  "UChatCommand_OnReceiveFriendConfirmReciprocateRequest"
+ ],
+ "513": [
+  "UChatCommand_OnReceiveFriendConfirmReciprocateResponse"
+ ],
+ "514": [
+  "EventCommand_NextMatchingTime"
+ ],
+ "515": [
+  "EventCommand_RequestEventLeaderBoard"
+ ],
+ "516": [
+  "EventCommand_RequestEventSessionInfo"
+ ],
+ "517": [
+  "EventCommand_RequestEventTotalPlayers"
+ ],
+ "518": [
+  "EventCommand_RespondEventLeaderBoard"
+ ],
+ "519": [
+  "EventCommand_RespondEventSessionInfo"
+ ],
+ "520": [
+  "EventCommand_RespondEventTotalPlayers"
+ ],
+ "521": [
+  "EventCommand_RequestTimedDeckSelection"
+ ],
+ "522": [
+  "EventCommand_SendDontPlay"
+ ],
+ "523": [
+  "EventCommand_SendByeNotification"
+ ],
+ "524": [
+  "EventCommand_ForceIntoEvent"
+ ],
+ "525": [
+  "EventCommand_RequestPlayerStats"
+ ],
+ "526": [
+  "EventCommand_RespondPlayerStats"
+ ],
+ "527": [
+  "EventCommand_RequestDuelistStats"
+ ],
+ "528": [
+  "EventCommand_RespondDuelistStats"
+ ],
+ "529": [
+  "EventCommand_SendReadyStatus"
+ ],
+ "530": [
+  "EventCommand_SendEventPlayerFlags"
+ ],
+ "531": [
+  "EventCommand_NotifyMatchEnded"
+ ],
+ "532": [
+  "EventCommand_RequestCurrentSessionInfo"
+ ],
+ "533": [
+  "EventCommand_RespondCurrentSessionInfo"
+ ],
+ "534": [
+  "EventCommand_RequestEventSessionsOnDay"
+ ],
+ "535": [
+  "EventCommand_RespondEventSessionsOnDay"
+ ],
+ "536": [
+  "AccountCommand_RequestActivateStadiumPiece"
+ ],
+ "537": [
+  "AccountCommand_RespondActivateStadiumPiece"
+ ],
+ "538": [
+  "AccountCommand_RequestStadiumInfo"
+ ],
+ "539": [
+  "AccountCommand_RespondStadiumInfo"
+ ],
+ "540": [
+  "AccountCommand_RequestUpdateStadium"
+ ],
+ "541": [
+  "AccountCommand_RespondUpdateStadium"
+ ],
+ "70002": [
+  "EQDeck"
+ ],
+ "70004": [
+  "EQGameTurn"
+ ],
+ "70005": [
+  "EQPlayer"
+ ],
+ "70006": [
+  "EQStateMachine"
+ ],
+ "70007": [
+  "EQGameCommand_SetupGame"
+ ],
+ "70008": [
+  "EQMatchCommand_LaunchGame"
+ ],
+ "70016": [
+  "EQStartOfGameState"
+ ],
+ "70017": [
+  "EQStartingLandscapeState"
+ ],
+ "70018": [
+  "EQActionPlayedState"
+ ],
+ "70019": [
+  "EQCombatState"
+ ],
+ "70023": [
+  "EQMacroNode"
+ ],
+ "70025": [
+  "EQActionNode"
+ ],
+ "70026": [
+  "EQHandleResponseState"
+ ],
+ "70027": [
+  "EQProcessEventEmissionState"
+ ],
+ "70033": [
+  "EQPileQueryNode"
+ ],
+ "70034": [
+  "EQEachExpression"
+ ],
+ "70035": [
+  "EQSumExpression"
+ ],
+ "70036": [
+  "EQLastActionQueryNode"
+ ],
+ "70037": [
+  "EQArchetype"
+ ],
+ "70038": [
+  "EQTargetQueryNode"
+ ],
+ "70039": [
+  "EQActionPlayNode"
+ ],
+ "70040": [
+  "EQMeleeCombatState"
+ ],
+ "70041": [
+  "EQRangedCombatState"
+ ],
+ "70042": [
+  "EQDoublePassState"
+ ],
+ "70043": [
+  "EQMultiActionState"
+ ],
+ "70045": [
+  "EQDrawCardState"
+ ],
+ "70049": [
+  "EQValueNode"
+ ]
+}

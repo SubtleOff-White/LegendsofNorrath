@@ -1,0 +1,29 @@
+# Original game client: not ours to distribute (see README)
+/LegendsOfNorrath Client/
+
+# Data extracted from the client (regenerate with tools/carddata.py json)
+cards.json
+
+# Reverse-engineering work files (regenerate with tools/re/setup.sh)
+/tools/re/work/
+
+# Wine prefix for headless game servers (created by tools/re/gameserver.sh)
+/.wine-gameserver/
+
+# Build outputs
+/server/build/
+/host/LoNHost.exe
+__pycache__/
+*.pyc
+
+# TLS key + certificate (make your own with server/tools/make_cert.sh)
+/server/tls/
+
+# Logs
+*.log
+*.log.old
+
+# Local test-account data written by the old Python server
+/tools/accounts/*.props
+/tools/accounts/*.rewards.json
+/tools/decks/
